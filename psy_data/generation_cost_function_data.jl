@@ -5,8 +5,8 @@ thermal_generator_linear_cost(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -29,8 +29,8 @@ thermal_generator_linear_fuel(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -38,7 +38,7 @@ thermal_generator_linear_fuel(node) =
         reactive_power_limits=(min=-1.275, max=1.275),
         ramp_limits=(up=0.02 * 2.2125, down=0.02 * 2.2125),
         time_limits=(up=120.0, down=60.0),
-        operation_cost=ThermalGenerationCost(FuelCurve(LinearCurve(1.023), u"MMBtu", 10.0),
+        operation_cost=ThermalGenerationCost(EnergyInputCurve(LinearCurve(1.023), u"MMBtu", 10.0, u"USD/MMBtu"),
             0.0,
             1.5,
             0.75,
@@ -53,8 +53,8 @@ thermal_generator_pwl_io_fuel(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -62,7 +62,7 @@ thermal_generator_pwl_io_fuel(node) =
         reactive_power_limits=(min=-1.275, max=1.275),
         ramp_limits=(up=0.02 * 2.2125, down=0.02 * 2.2125),
         time_limits=(up=120.0, down=60.0),
-        operation_cost=ThermalGenerationCost(FuelCurve(PiecewisePointCurve([(50.0, 30.0), (80.0, 48.91), (120.0, 88.181), (170.0, 139.319)]), u"MMBtu", 10.0),
+        operation_cost=ThermalGenerationCost(EnergyInputCurve(PiecewisePointCurve([(50.0, 30.0), (80.0, 48.91), (120.0, 88.181), (170.0, 139.319)]), u"MMBtu", 10.0, u"USD/MMBtu"),
             0.0,
             1.5,
             0.75,
@@ -77,8 +77,8 @@ thermal_generator_pwl_io_cost(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -101,8 +101,8 @@ thermal_generator_pwl_incremental_cost(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -127,8 +127,8 @@ thermal_generator_pwl_incremental_fuel(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -136,9 +136,9 @@ thermal_generator_pwl_incremental_fuel(node) =
         reactive_power_limits=(min=-1.275, max=1.275),
         ramp_limits=(up=0.02 * 2.2125, down=0.02 * 2.2125),
         time_limits=(up=120.0, down=60.0),
-        operation_cost=ThermalGenerationCost(FuelCurve(
+        operation_cost=ThermalGenerationCost(EnergyInputCurve(
                 PiecewiseIncrementalCurve(30.0, [50.0, 80.0, 120.0, 170.0], [0.6337, 0.98155, 1.02276]),
-                u"MMBtu", 10.0),
+                u"MMBtu", 10.0, u"USD/MMBtu"),
             0.0,
             1.5,
             0.75,
@@ -153,8 +153,8 @@ thermal_generator_quad_cost(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -177,8 +177,8 @@ thermal_generator_quad_fuel(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -186,7 +186,7 @@ thermal_generator_quad_fuel(node) =
         reactive_power_limits=(min=-1.275, max=1.275),
         ramp_limits=(up=0.02 * 2.2125, down=0.02 * 2.2125),
         time_limits=(up=120.0, down=60.0),
-        operation_cost=ThermalGenerationCost(FuelCurve(QuadraticCurve(0.0021, 0.4708, 0.35509), u"MMBtu", 10.0),
+        operation_cost=ThermalGenerationCost(EnergyInputCurve(QuadraticCurve(0.0021, 0.4708, 0.35509), u"MMBtu", 10.0, u"USD/MMBtu"),
             0.0,
             1.5,
             0.75,
@@ -201,8 +201,8 @@ thermal_generator_pwl_io_cost_nonconvex(node) =
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -240,8 +240,8 @@ function thermal_generator_linear_fuel_ts(sys, node)
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -249,7 +249,7 @@ function thermal_generator_linear_fuel_ts(sys, node)
         reactive_power_limits=(min=-1.275, max=1.275),
         ramp_limits=(up=0.02 * 2.2125, down=0.02 * 2.2125),
         time_limits=(up=120.0, down=60.0),
-        operation_cost=ThermalGenerationCost(FuelCurve(LinearCurve(1.023), u"MMBtu", 10.0),
+        operation_cost=ThermalGenerationCost(EnergyInputCurve(LinearCurve(1.023), u"MMBtu", 10.0, u"USD/MMBtu"),
             0.0,
             1.5,
             0.75,
@@ -258,7 +258,7 @@ function thermal_generator_linear_fuel_ts(sys, node)
         input_basis = u"CU",
     )
     add_component!(sys, gen)
-    set_fuel_cost!(sys, gen, _get_fuel_cost_time_series())
+    set_energy_input_cost!(sys, gen, _get_fuel_cost_time_series())
     return gen
 end
 
@@ -268,8 +268,8 @@ function thermal_generator_pwl_io_fuel_ts(sys, node)
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -277,7 +277,7 @@ function thermal_generator_pwl_io_fuel_ts(sys, node)
         reactive_power_limits=(min=-1.275, max=1.275),
         ramp_limits=(up=0.02 * 2.2125, down=0.02 * 2.2125),
         time_limits=(up=120.0, down=60.0),
-        operation_cost=ThermalGenerationCost(FuelCurve(PiecewisePointCurve([(50.0, 30.0), (80.0, 48.91), (120.0, 88.181), (170.0, 139.319)]), u"MMBtu", 10.0),
+        operation_cost=ThermalGenerationCost(EnergyInputCurve(PiecewisePointCurve([(50.0, 30.0), (80.0, 48.91), (120.0, 88.181), (170.0, 139.319)]), u"MMBtu", 10.0, u"USD/MMBtu"),
             0.0,
             1.5,
             0.75,
@@ -286,7 +286,7 @@ function thermal_generator_pwl_io_fuel_ts(sys, node)
         input_basis = u"CU",
     )
     add_component!(sys, gen)
-    set_fuel_cost!(sys, gen, _get_fuel_cost_time_series())
+    set_energy_input_cost!(sys, gen, _get_fuel_cost_time_series())
     return gen
 end
 
@@ -296,8 +296,8 @@ function thermal_generator_pwl_incremental_fuel_ts(sys, node)
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -305,9 +305,9 @@ function thermal_generator_pwl_incremental_fuel_ts(sys, node)
         reactive_power_limits=(min=-1.275, max=1.275),
         ramp_limits=(up=0.02 * 2.2125, down=0.02 * 2.2125),
         time_limits=(up=120.0, down=60.0),
-        operation_cost=ThermalGenerationCost(FuelCurve(
+        operation_cost=ThermalGenerationCost(EnergyInputCurve(
                 PiecewiseIncrementalCurve(30.0, [50.0, 80.0, 120.0, 170.0], [0.6337, 0.98155, 1.02276]),
-                u"MMBtu", 10.0),
+                u"MMBtu", 10.0, u"USD/MMBtu"),
             0.0,
             1.5,
             0.75,
@@ -316,7 +316,7 @@ function thermal_generator_pwl_incremental_fuel_ts(sys, node)
         input_basis = u"CU",
     )
     add_component!(sys, gen)
-    set_fuel_cost!(sys, gen, _get_fuel_cost_time_series())
+    set_energy_input_cost!(sys, gen, _get_fuel_cost_time_series())
     return gen
 end
 
@@ -326,8 +326,8 @@ function thermal_generator_quad_fuel_ts(sys, node)
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=1.70,
-        reactive_power=0.20,
+        active_power_setpoint=1.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -335,7 +335,7 @@ function thermal_generator_quad_fuel_ts(sys, node)
         reactive_power_limits=(min=-1.275, max=1.275),
         ramp_limits=(up=0.02 * 2.2125, down=0.02 * 2.2125),
         time_limits=(up=120.0, down=60.0),
-        operation_cost=ThermalGenerationCost(FuelCurve(QuadraticCurve(0.0021, 0.4708, 0.35509), u"MMBtu", 10.0),
+        operation_cost=ThermalGenerationCost(EnergyInputCurve(QuadraticCurve(0.0021, 0.4708, 0.35509), u"MMBtu", 10.0, u"USD/MMBtu"),
             0.0,
             1.5,
             0.75,
@@ -344,7 +344,7 @@ function thermal_generator_quad_fuel_ts(sys, node)
         input_basis = u"CU",
     )
     add_component!(sys, gen)
-    set_fuel_cost!(sys, gen, _get_fuel_cost_time_series())
+    set_energy_input_cost!(sys, gen, _get_fuel_cost_time_series())
     return gen
 end
 
@@ -363,8 +363,8 @@ function thermal_generators_market_bid(node)
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=0.70,
-        reactive_power=0.20,
+        active_power_setpoint=0.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -389,8 +389,8 @@ function thermal_generators_market_bid(node)
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=0.70,
-        reactive_power=0.20,
+        active_power_setpoint=0.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -499,8 +499,8 @@ function thermal_generators_market_bid_ts(sys, node)
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=0.70,
-        reactive_power=0.20,
+        active_power_setpoint=0.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,
@@ -520,8 +520,8 @@ function thermal_generators_market_bid_ts(sys, node)
         available=true,
         status=OperationalStates.ONLINE,
         bus=node,
-        active_power=0.70,
-        reactive_power=0.20,
+        active_power_setpoint=0.70,
+        reactive_power_setpoint=0.20,
         rating=2.2125,
         prime_mover_type=PrimeMovers.ST,
         fuel=ThermalFuels.COAL,

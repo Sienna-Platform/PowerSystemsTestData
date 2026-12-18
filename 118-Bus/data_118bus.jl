@@ -29,16 +29,17 @@ function nodes118()
         base_volt = row[BASE_VOLT_COL]
         if row[BUS_NUM_COL] == 69
             type = ACBusTypes.REF
+            setpoint = 1.0
         else 
             type = ACBusTypes.PQ
+            setpoint = nothing
         end
         local bus = ACBus(;
           number = parse(Int64, num),
           name = "bus$num",
           available = true,
           bustype = type,
-          angle = 0.0,
-          magnitude = 1.0,
+          voltage_setpoint = setpoint,
           voltage_limits = (min = min_volt, max = max_volt),
           base_voltage = base_volt,
           input_basis = u"CU",
@@ -67,8 +68,6 @@ for row in eachrow(line_params)
         local line = Line(;
             name = "line$num",
             available = true,
-            active_power_flow = 0.0,
-            reactive_power_flow = 0.0,
             arc = Arc(; from = nodes[bus_from], to = nodes[bus_to]),
             r = row["Resistance (p.u.)"],
             x = row["Reactance (p.u.)"],
@@ -84,8 +83,6 @@ for row in eachrow(line_params)
             circuit = TransformerCircuit(;
                 arc = Arc(; from = nodes[bus_from], to = nodes[bus_to]),
                 available = true,
-                active_power_flow = 0.0,
-                reactive_power_flow = 0.0,
                 r = row["Resistance (p.u.)"],
                 x = row["Reactance (p.u.)"],
                 rating = row["Max Flow (MW)"]/100,
@@ -209,7 +206,7 @@ for i in 1:192
     if ismissing(heat_rates[i,2])
         heat_rate = heat_rate1[i]
         heat_rate_curve = LinearCurve(heat_rate, heat_rate_base[i])
-        fuel_curve = FuelCurve(; value_curve = heat_rate_curve, fuel_units = u"MMBtu", fuel_cost = fuel_prices[i], vom_cost = vom)
+        fuel_curve = EnergyInputCurve(; value_curve = heat_rate_curve, energy_input_units = u"MMBtu", energy_input_cost_units = u"USD/MMBtu", energy_input_cost = fuel_prices[i], vom_cost = vom)
         cost = ThermalGenerationCost(;
             variable_operation_cost = fuel_curve,
             fixed = 0.00,
@@ -219,7 +216,7 @@ for i in 1:192
         heat_rate = [heat_rate1[i], heat_rate2[i]]
         load_point = [load_points[i,1], load_points[i,2], max_cap]
         heat_rate_curve = PiecewiseIncrementalCurve(heat_rate_base[i], load_point, heat_rate)
-        fuel_curve = FuelCurve(; value_curve = heat_rate_curve, fuel_units = u"MMBtu", fuel_cost = fuel_prices[i], vom_cost = vom)
+        fuel_curve = EnergyInputCurve(; value_curve = heat_rate_curve, energy_input_units = u"MMBtu", energy_input_cost_units = u"USD/MMBtu", energy_input_cost = fuel_prices[i], vom_cost = vom)
         cost = ThermalGenerationCost(;
             variable_operation_cost = fuel_curve,
             fixed = 0.0,
@@ -230,7 +227,7 @@ elseif !ismissing(heat_rates[i,2]) && !ismissing(heat_rates[i,3]) && ismissing(h
         heat_rate = [heat_rate1[i], heat_rate2[i], heat_rate3[i]]
         load_point = [load_points[i,1], load_points[i,2], load_points[i,3], max_cap]
         heat_rate_curve = PiecewiseIncrementalCurve(heat_rate_base[i], load_point, heat_rate)
-        fuel_curve = FuelCurve(; value_curve = heat_rate_curve, fuel_units = u"MMBtu", fuel_cost = fuel_prices[i], vom_cost = vom)
+        fuel_curve = EnergyInputCurve(; value_curve = heat_rate_curve, energy_input_units = u"MMBtu", energy_input_cost_units = u"USD/MMBtu", energy_input_cost = fuel_prices[i], vom_cost = vom)
         cost = ThermalGenerationCost(;
             variable_operation_cost = fuel_curve,
             fixed = 0.0,
@@ -241,7 +238,7 @@ elseif !ismissing(heat_rates[i,2]) && !ismissing(heat_rates[i,3]) && ismissing(h
         heat_rate = [heat_rate1[i], heat_rate2[i], heat_rate3[i], heat_rate4[i]]
         load_point = [load_points[i,1], load_points[i,2], load_points[i,3], load_points[i,4], max_cap]
         heat_rate_curve = PiecewiseIncrementalCurve(heat_rate_base[i], load_point, heat_rate)
-        fuel_curve = FuelCurve(; value_curve = heat_rate_curve, fuel_units = u"MMBtu", fuel_cost = fuel_prices[i], vom_cost = vom)
+        fuel_curve = EnergyInputCurve(; value_curve = heat_rate_curve, energy_input_units = u"MMBtu", energy_input_cost_units = u"USD/MMBtu", energy_input_cost = fuel_prices[i], vom_cost = vom)
         cost = ThermalGenerationCost(;
             variable_operation_cost = fuel_curve,
             fixed = 0.0,
@@ -252,7 +249,7 @@ elseif !ismissing(heat_rates[i,2]) && !ismissing(heat_rates[i,3]) && ismissing(h
         heat_rate = [heat_rate1[i], heat_rate2[i], heat_rate3[i], heat_rate4[i], heat_rate5[i]]
         load_point = [load_points[i,1], load_points[i,2], load_points[i,3], load_points[i,4], load_points[i,5], max_cap]
         heat_rate_curve = PiecewiseIncrementalCurve(heat_rate_base[i], load_point, heat_rate)
-        fuel_curve = FuelCurve(; value_curve = heat_rate_curve, fuel_units = u"MMBtu", fuel_cost = fuel_prices[i], vom_cost = vom)
+        fuel_curve = EnergyInputCurve(; value_curve = heat_rate_curve, energy_input_units = u"MMBtu", energy_input_cost_units = u"USD/MMBtu", energy_input_cost = fuel_prices[i], vom_cost = vom)
         cost = ThermalGenerationCost(;
             variable_operation_cost = fuel_curve,
             fixed = 0.0,
@@ -288,8 +285,8 @@ function thermal_generators118(nodes)
             available = true,
             status = OperationalStates.ONLINE,
             bus = nodes[bus_thermal],
-            active_power = max_active_power,
-            reactive_power = 0.0,
+            active_power_setpoint = max_active_power,
+            reactive_power_setpoint = 0.0,
             rating = rate,
             active_power_limits = (min = min_active_power, max = max_active_power),
             reactive_power_limits = nothing,
@@ -447,12 +444,12 @@ for i in 1:75
         name = "solar$num",
         available = true,
         bus = nodes[bus_solar],
-        active_power = 0.0,
-        reactive_power = 0,
+        active_power_setpoint = 0.0,
+        reactive_power_setpoint = 0,
         rating = 1.0,
         prime_mover_type = PrimeMovers.PVe,
         reactive_power_limits = (min = 0.0, max = 0.0),
-        power_factor = 1.0,
+        power_factor_setpoint = 1.0,
         operation_cost = cost_ren,
         base_power = solar_gens[i, "Max Capacity (MW)"],
         input_basis = u"CU",
@@ -474,12 +471,12 @@ for i in 1:17
         name = "wind$num",
         available = true,
         bus = nodes[bus_wind],
-        active_power = 0.0,
-        reactive_power = 0,
+        active_power_setpoint = 0.0,
+        reactive_power_setpoint = 0,
         rating = 1.0,
         prime_mover_type = PrimeMovers.WT,
         reactive_power_limits = (min = 0.0, max = 0.0),
-        power_factor = 1.0,
+        power_factor_setpoint = 1.0,
         operation_cost = cost_ren,
         base_power = wind_gens[i, "Max Capacity (MW)"],
         input_basis = u"CU",
@@ -508,8 +505,8 @@ for i in 1:43
         name = "hydro$num",
         available = true,
         bus = nodes[bus_hydro],
-        active_power = 0.0,
-        reactive_power = 0,
+        active_power_setpoint = 0.0,
+        reactive_power_setpoint = 0,
         rating = 1.0,
         prime_mover_type = PrimeMovers.HA,
         active_power_limits = (min = hydro_gens[i, "Min Stable Level (MW)"]/hydro_gens[i, "Max Capacity (MW)"], max = 1.0),
