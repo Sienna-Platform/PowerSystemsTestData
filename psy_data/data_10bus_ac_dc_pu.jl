@@ -212,7 +212,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = nothing,
         time_limits = nothing,
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 14.0, 0.0)),
+            CostCurve(LinearCurve(14.0)),
             0.0,
             4.0,
             2.0,
@@ -235,7 +235,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = (up = 0.02 * 2.2125, down = 0.02 * 2.2125),
         time_limits = (up = 120.0, down = 60.0),
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 15.0, 0.0)),
+            CostCurve(LinearCurve(15.0)),
             0.0,
             1.5,
             0.75,
@@ -258,7 +258,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = (up = 0.012 * 5.2, down = 0.012 * 5.2),
         time_limits = (up = 180.0, down = 120.0),
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 30.0, 0.0)),
+            CostCurve(LinearCurve(30.0)),
             0.0,
             3.0,
             1.5,
@@ -281,7 +281,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = (up = 0.015 * 2.5, down = 0.015 * 2.5),
         time_limits = (up = 120.0, down = 60.0),
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 40.0, 0.0)),
+            CostCurve(LinearCurve(40.0)),
             0.0,
             4.0,
             2.0,
@@ -304,7 +304,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = (up = 0.015 * 7.5, down = 0.015 * 7.5),
         time_limits = (up = 300.0, down = 180.0),
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 10.0, 0.0)),
+            CostCurve(LinearCurve(10.0)),
             0.0,
             1.5,
             0.75,
@@ -327,7 +327,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = nothing,
         time_limits = nothing,
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 14.0, 0.0)),
+            CostCurve(LinearCurve(14.0)),
             0.0,
             4.0,
             2.0,
@@ -350,7 +350,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = (up = 0.02 * 2.2125, down = 0.02 * 2.2125),
         time_limits = (up = 120.0, down = 60.0),
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 15.0, 0.0)),
+            CostCurve(LinearCurve(15.0)),
             0.0,
             1.5,
             0.75,
@@ -373,7 +373,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = (up = 0.012 * 5.2, down = 0.012 * 5.2),
         time_limits = (up = 180.0, down = 120.0),
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 30.0, 0.0)),
+            CostCurve(LinearCurve(30.0)),
             0.0,
             3.0,
             1.5,
@@ -396,7 +396,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = (up = 0.015 * 2.5, down = 0.015 * 2.5),
         time_limits = (up = 120.0, down = 60.0),
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 40.0, 0.0)),
+            CostCurve(LinearCurve(40.0)),
             0.0,
             4.0,
             2.0,
@@ -419,7 +419,7 @@ thermal_generators10(nodes10) = [
         ramp_limits = (up = 0.015 * 7.5, down = 0.015 * 7.5),
         time_limits = (up = 300.0, down = 180.0),
         operation_cost = ThermalGenerationCost(
-            CostCurve(QuadraticCurve(0.0, 10.0, 0.0)),
+            CostCurve(LinearCurve(10.0)),
             0.0,
             1.5,
             0.75,
